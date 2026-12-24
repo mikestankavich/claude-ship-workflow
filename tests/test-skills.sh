@@ -708,6 +708,9 @@ assert_contains "$merge_red_flags" "rider" \
 
 # --- cleanup: sweeps unprompted, asks only about the tracker ---
 cleanup="$SKILLS/cleanup/SKILL.md"
+# The model can start cleanup from a question, and Steps 1a-3 tear down without asking.
+assert_guards "$cleanup" '^## A question gets a report' '^## Step 1: Confirm the merge' \
+  "run only Step 4's \`csw-sweep\`" "cleanup: a question about leftovers only gets the sweep report"
 assert_guards "$cleanup" '^## Step 4: Sweep for everything else' \
   '^### The branch you are standing on' \
   "csw-sweep" "cleanup: runs the sweep"

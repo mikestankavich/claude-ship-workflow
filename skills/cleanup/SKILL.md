@@ -14,6 +14,12 @@ ticket always asks. Those two rules are not symmetric and the asymmetry is delib
 Confirming the merge is itself the one precondition cleanup checks before it removes
 anything — that check is not optional, even though most of the time it passes instantly.
 
+## A question gets a report, not a teardown
+
+If the request only asks what is left over — "any remaining worktrees?" — run only Step 4's `csw-sweep`,
+report what it found, and stop. Skip every other step: Steps 1a to 3 stop services and remove
+this worktree and branch without asking, and a question did not ask for that.
+
 ## Step 1: Confirm the merge, then note where you are
 
 Before anything is removed, establish that the PR for this branch is actually merged:
