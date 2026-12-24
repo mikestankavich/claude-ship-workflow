@@ -1,7 +1,8 @@
 ---
 name: merge
 description: Merge the reviewed pull request for the current branch, then hand straight off to cleanup. A sentence of editorial direction alongside the green light is read as a rider. Use when a human green-lights an open PR.
-when_to_use: "go for merge", "diffs look good", "merge it", "ship it", "land it", "approved, merge", "go for merge — reviewed the ADR, all good"
+when_to_use: >-
+  "go for merge", "diffs look good", "merge it", "ship it", "land it", "approved, merge", "go for merge — reviewed the ADR, all good"
 argument-hint: "[pr-or-ticket-ref] [editorial rider]"
 ---
 

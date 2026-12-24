@@ -49,6 +49,20 @@ for dir in "$SKILLS"/*/; do
     continue
   fi
 
+  # fm_field() is a sed match and accepts lines a YAML parser rejects. Claude Code
+  # drops a skill with invalid frontmatter from the model's list without an error.
+  if yaml_error=$(python3 -c '
+import sys, yaml
+text = open(sys.argv[1], encoding="utf-8").read()
+if not isinstance(yaml.safe_load(text.split("\n---\n", 1)[0]), dict):
+    sys.exit("frontmatter is not a mapping")
+' "$file" 2>&1); then
+    PASSES=$((PASSES + 1))
+  else
+    FAILURES=$((FAILURES + 1))
+    printf 'FAIL %s: frontmatter is not valid YAML (needs python3 with PyYAML):\n%s\n' "$name" "$yaml_error" >&2
+  fi
+
   assert_eq "$(fm_field "$file" name)" "$name" "$name: frontmatter name matches its directory"
 
   desc=$(fm_field "$file" description)
