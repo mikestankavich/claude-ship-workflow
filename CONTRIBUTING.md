@@ -29,6 +29,7 @@ and feedback.
 - `gh` 2.x, authenticated
 - `jq` 1.6+
 - `python3` 3.9+ (for `/csw:batch`)
+- PyYAML (for the test suite)
 - Claude Code installed; [Superpowers](https://github.com/obra/superpowers) recommended
 
 **Windows developers**: Use Git Bash or WSL2 for development and testing.

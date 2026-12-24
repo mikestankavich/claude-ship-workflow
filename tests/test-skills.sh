@@ -49,6 +49,20 @@ for dir in "$SKILLS"/*/; do
     continue
   fi
 
+  # fm_field() is a sed match and accepts lines a YAML parser rejects. Claude Code
+  # drops a skill with invalid frontmatter from the model's list without an error.
+  if yaml_error=$(python3 -c '
+import sys, yaml
+text = open(sys.argv[1], encoding="utf-8").read()
+if not isinstance(yaml.safe_load(text.split("\n---\n", 1)[0]), dict):
+    sys.exit("frontmatter is not a mapping")
+' "$file" 2>&1); then
+    PASSES=$((PASSES + 1))
+  else
+    FAILURES=$((FAILURES + 1))
+    printf 'FAIL %s: frontmatter is not valid YAML (needs python3 with PyYAML):\n%s\n' "$name" "$yaml_error" >&2
+  fi
+
   assert_eq "$(fm_field "$file" name)" "$name" "$name: frontmatter name matches its directory"
 
   desc=$(fm_field "$file" description)
@@ -694,6 +708,9 @@ assert_contains "$merge_red_flags" "rider" \
 
 # --- cleanup: sweeps unprompted, asks only about the tracker ---
 cleanup="$SKILLS/cleanup/SKILL.md"
+# The model can start cleanup from a question, and Steps 1a-3 tear down without asking.
+assert_guards "$cleanup" '^## A question gets a report' '^## Step 1: Confirm the merge' \
+  "run only Step 4's \`csw-sweep\`" "cleanup: a question about leftovers only gets the sweep report"
 assert_guards "$cleanup" '^## Step 4: Sweep for everything else' \
   '^### The branch you are standing on' \
   "csw-sweep" "cleanup: runs the sweep"

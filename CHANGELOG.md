@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **`cleanup`, `merge`, `prep` and `work` are now visible to the model.** Their `when_to_use`
+  lines were not valid YAML, so Claude Code left all four out of the skill list it gives the
+  model. Typed commands still worked, which hid it. Asking in plain words ("merge it", "any
+  remaining worktrees?") can now start the matching skill. (#132)
+- **Asking `cleanup` what is left over only gets a report.** The question alone no longer leads
+  to stopping services or removing the current worktree and branch. (#132)
+
 ## [1.2.0] - 2026-09-07
 
 The stabilization release. 1.1.0 made an unattended loop possible; 1.2.0 is the work needed

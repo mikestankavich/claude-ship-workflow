@@ -1,7 +1,8 @@
 ---
 name: cleanup
 description: Clean up after a merged pull request — return to the base branch, remove the worktree, delete the branch, sweep other stale branches and worktrees, and report tracker state. Use after a merge or whenever asked what is left over.
-when_to_use: "clean up the worktree and merged branches", "any remaining worktrees?", "delete merged branches", after csw:merge lands a PR
+when_to_use: >-
+  "clean up the worktree and merged branches", "any remaining worktrees?", "delete merged branches", after csw:merge lands a PR
 ---
 
 # Clean up after a merged pull request
@@ -12,6 +13,12 @@ Once the merge is confirmed, branch and worktree cleanup happens without asking.
 ticket always asks. Those two rules are not symmetric and the asymmetry is deliberate.
 Confirming the merge is itself the one precondition cleanup checks before it removes
 anything — that check is not optional, even though most of the time it passes instantly.
+
+## A question gets a report, not a teardown
+
+If the request only asks what is left over — "any remaining worktrees?" — run only Step 4's `csw-sweep`,
+report what it found, and stop. Skip every other step: Steps 1a to 3 stop services and remove
+this worktree and branch without asking, and a question did not ask for that.
 
 ## Step 1: Confirm the merge, then note where you are
 

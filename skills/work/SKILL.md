@@ -1,7 +1,8 @@
 ---
 name: work
 description: Dispatch a tracker ticket into an isolated worktree and drive it autonomously to an open pull request, then stop for review. Pass `interactive` to brainstorm the ticket with a human before planning it, or a sentence of editorial direction as a rider. Use when asked to work a ticket end-to-end.
-when_to_use: "/csw:work 1088", "work ENG-1088", "work 1088 autonomous to PR then hold for review", "take ENG-1088 to a PR", "/csw:work 1088 interactive", "/csw:work 1088 this ticket is an epic, review for completion"
+when_to_use: >-
+  "/csw:work 1088", "work ENG-1088", "work 1088 autonomous to PR then hold for review", "take ENG-1088 to a PR", "/csw:work 1088 interactive", "/csw:work 1088 this ticket is an epic, review for completion"
 argument-hint: "[ticket-ref] [interactive] [editorial rider]"
 ---
 
