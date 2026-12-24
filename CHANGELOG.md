@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-24
+
 ### Fixed
 - **`cleanup`, `merge`, `prep` and `work` are now visible to the model.** Their `when_to_use`
   lines were not valid YAML, so Claude Code left all four out of the skill list it gives the
