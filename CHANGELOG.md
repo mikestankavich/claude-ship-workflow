@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **`csw-sweep` no longer lists its own `sed` as something running from a worktree.** It happened
+  when the sweep was run from inside the stale worktree it was reporting on. (#137)
+
 ## [1.2.1] - 2026-12-24
 
 ### Fixed
