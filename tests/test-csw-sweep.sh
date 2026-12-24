@@ -562,6 +562,12 @@ EOF
   stale_out=$(in_dir "$svc_repo" env CSW_SERVICES_DOCKER="$fakebin2/docker-stale" "$BIN/csw-sweep")
   assert_contains "$stale_out" "feat/stale" "the stale worktree is still reported"
   assert_contains "$stale_out" "stale9" "the sweep reports what is running from a stale worktree"
+
+  # Run from inside the stale worktree, the sweep's own helpers start there too.
+  own_out=$(in_dir "$stale_wt" env CSW_SERVICES_DOCKER="$fakebin2/docker-empty" "$BIN/csw-sweep")
+  assert_contains "$own_out" "$stale_wt" "the sweep reports the stale worktree it is run from"
+  assert_eq "$(printf '%s\n' "$own_out" | grep -c 'pid [0-9]' || true)" "0" \
+    "the sweep does not list its own processes as running from the worktree"
 fi
 
 report

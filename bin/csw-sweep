@@ -234,7 +234,11 @@ stale_worktrees() {
 # docker or an unreadable /proc must not turn a clean sweep into a non-zero
 # exit -- the exit code is reserved for "the sweep did not run".
 services_for() { # worktree path
-  "$HERE/csw-services" report "$1" 2>/dev/null | sed -e 's/^/    /' || true
+  local out
+  # Not a pipeline: a concurrent sed would run in the caller's directory and, when
+  # that is the worktree being scanned, be reported as running from it.
+  out=$("$HERE/csw-services" report "$1" 2>/dev/null) || true
+  [ -z "$out" ] || printf '%s\n' "$out" | sed -e 's/^/    /'
 }
 
 # Compose projects whose working_dir names a path under this repo's worktreeDir
