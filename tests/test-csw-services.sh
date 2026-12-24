@@ -106,10 +106,11 @@ time.sleep(300)
   wt6=$(mktemp -d); TMPDIRS+=("$wt6")
   out6=$(mktemp -d); TMPDIRS+=("$out6")
   mkdir -p "$wt6/tmp" "$wt6/src"
-  cp /bin/sleep "$wt6/tmp/main"
+  # Keep the name: a combined coreutils binary (Ubuntu 26.04) picks its program from it.
+  cp /bin/sleep "$wt6/tmp/sleep"
   printf 'seed\n' >"$wt6/src/watched.txt"
 
-  ( cd "$out6" && exec "$wt6/tmp/main" 300 ) >/dev/null 2>&1 & exe_pid=$!
+  ( cd "$out6" && exec "$wt6/tmp/sleep" 300 ) >/dev/null 2>&1 & exe_pid=$!
   ( cd "$out6" && exec tail -f "$wt6/src/watched.txt" ) >/dev/null 2>&1 & fd_pid=$!
   sleep 0.6
 
